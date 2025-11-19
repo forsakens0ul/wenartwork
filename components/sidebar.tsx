@@ -43,12 +43,12 @@ export default function Sidebar() {
         <div className="mb-12 text-center">
           <div className="w-20 h-20 mx-auto mb-4 rounded-full overflow-hidden border-4 border-[var(--theme-primary)] bg-gray-200">
             <img
-              src="/anime-avatar.png"
+              src="/tiger-avatar.png"
               alt="Profile"
               className="w-full h-full object-cover"
             />
           </div>
-          <h1 className="text-2xl font-bold text-[var(--theme-text)]">Art Student</h1>
+          <h1 className="text-2xl font-bold text-[var(--theme-text)]">Dnivi当</h1>
           <p className="text-sm text-[var(--theme-primary)] mt-2">Creative Portfolio</p>
         </div>
 
@@ -80,10 +80,9 @@ export default function Sidebar() {
         <div className="mb-8">
           <h2 className="text-sm font-bold text-[var(--theme-primary)] uppercase tracking-wide mb-3">About</h2>
           <p className="text-xs text-[var(--theme-text)] leading-relaxed text-justify">
-            A collection of fan art, original characters, printmaking, sketches, and quick drawings. Explore the world of creativity through different artistic styles and mediums.
+            An undergraduate student from China, studying at Xi'an Academy of Fine Arts. Explore the world of creativity through different artistic styles and mediums.
           </p>
         </div>
-
 
         <div className="mb-8">
           <h2 className="text-sm font-bold text-[var(--theme-primary)] uppercase tracking-wide mb-3">Connect</h2>
