@@ -56,11 +56,11 @@ export default function Lightbox({ item, onClose }: LightboxProps) {
               className={modalClasses}
             >
               {/* Image */}
-              <div className="relative w-full bg-gray-300">
+              <div className="relative w-full flex items-center justify-center bg-black/20">
                 <img
                   src={item.cover || "/placeholder.svg?height=500&width=800&query=art%20detail"}
                   alt={item.name}
-                  className="w-full h-auto max-h-[70vh] object-cover"
+                  className="max-w-full max-h-[60vh] object-contain"
                 />
               </div>
 
