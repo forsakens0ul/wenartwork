@@ -50,14 +50,21 @@ export async function fetchNotionGallery(): Promise<NotionArtItem[]> {
     const data = await response.json()
     console.log('[v0] Notion returned', data.results?.length || 0, 'items')
     
-    return data.results.map((page: any) => {
+    return data.results.map((page: any, index: number) => {
       const properties = page.properties
+      const coverFile = properties.cover?.files?.[0]
+      const coverUrl = coverFile?.file?.url || coverFile?.external?.url || ''
+      
+      // Log first 3 items to debug cover field structure
+      if (index < 3) {
+        console.log('[v0] Item', index, 'name:', properties.name?.title?.[0]?.plain_text, 'cover type:', coverFile?.type, 'has url:', !!coverUrl)
+      }
       
       return {
         id: page.id,
         name: properties.name?.title?.[0]?.plain_text || 'Untitled',
         category: properties.category?.select?.name?.toLowerCase() || 'anime',
-        cover: properties.cover?.files?.[0]?.file?.url || properties.cover?.files?.[0]?.external?.url || '',
+        cover: coverUrl,
         description: properties.description?.rich_text?.[0]?.plain_text || '',
         link: properties.link?.url || '',
       }
