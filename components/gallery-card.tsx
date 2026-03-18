@@ -62,11 +62,7 @@ export default function GalleryCard({ item, onClick }: GalleryCardProps) {
   }
 
   const handleClick = () => {
-    if (item.link) {
-      window.open(item.link, '_blank')
-    } else {
-      onClick()
-    }
+    onClick()
   }
 
   return (

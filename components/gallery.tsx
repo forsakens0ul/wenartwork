@@ -6,11 +6,11 @@ import GalleryCard from './gallery-card'
 
 interface ArtItem {
   id: string
-  title: string
-  date: string
+  name: string
   category: 'anime' | 'printmaking' | 'original' | 'sketches'
-  image: string
-  aspectRatio: string
+  cover: string
+  description: string
+  link: string
 }
 
 interface GalleryProps {

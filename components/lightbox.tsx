@@ -5,11 +5,11 @@ import { motion, AnimatePresence } from 'framer-motion'
 
 interface ArtItem {
   id: string
-  title: string
-  date: string
+  name: string
   category: 'anime' | 'printmaking' | 'original' | 'sketches'
-  image: string
-  aspectRatio: string
+  cover: string
+  description: string
+  link: string
 }
 
 interface LightboxProps {
@@ -21,15 +21,6 @@ export default function Lightbox({ item, onClose }: LightboxProps) {
   const { currentTheme } = useTheme()
 
   if (!item) return null
-
-  const getDateFormat = () => {
-    const date = new Date(item.date)
-    return date.toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-    })
-  }
 
   const modalClasses = `
     relative max-w-4xl w-full rounded-2xl overflow-hidden
@@ -67,8 +58,8 @@ export default function Lightbox({ item, onClose }: LightboxProps) {
               {/* Image */}
               <div className="relative w-full bg-gray-300">
                 <img
-                  src={item.image || "/placeholder.svg?height=500&width=800&query=art%20detail"}
-                  alt={item.title}
+                  src={item.cover || "/placeholder.svg?height=500&width=800&query=art%20detail"}
+                  alt={item.name}
                   className="w-full h-auto max-h-[70vh] object-cover"
                 />
               </div>
@@ -76,14 +67,28 @@ export default function Lightbox({ item, onClose }: LightboxProps) {
               {/* Info */}
               <div className="p-8">
                 <h3 className="text-3xl font-bold text-[var(--theme-text)] mb-2 text-balance">
-                  {item.title}
+                  {item.name}
                 </h3>
-                <p className="text-[var(--theme-primary)] font-semibold mb-4">
-                  {getDateFormat()}
-                </p>
-                <p className="text-[var(--theme-text)] text-sm opacity-75">
-                  Category: {item.category.charAt(0).toUpperCase() + item.category.slice(1)}
-                </p>
+                {item.description && (
+                  <p className="text-[var(--theme-primary)] font-semibold mb-4">
+                    {item.description}
+                  </p>
+                )}
+                <div className="flex items-center justify-between">
+                  <p className="text-[var(--theme-text)] text-sm opacity-75">
+                    Category: {item.category.charAt(0).toUpperCase() + item.category.slice(1)}
+                  </p>
+                  {item.link && (
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2 rounded-lg bg-[var(--theme-primary)] text-[var(--theme-bg)] font-semibold hover:opacity-90 transition-opacity"
+                    >
+                      View Original
+                    </a>
+                  )}
+                </div>
               </div>
 
               {/* Close Button */}
@@ -94,7 +99,7 @@ export default function Lightbox({ item, onClose }: LightboxProps) {
                 className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[var(--theme-primary)] text-[var(--theme-bg)] flex items-center justify-center font-bold text-lg hover:opacity-90 transition-all"
                 aria-label="Close"
               >
-                ✕
+                X
               </motion.button>
             </motion.div>
           </motion.div>
