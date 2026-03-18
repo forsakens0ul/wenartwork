@@ -34,6 +34,7 @@ export async function fetchNotionGallery(): Promise<NotionArtItem[]> {
       body: JSON.stringify({
         page_size: 100,
       }),
+      cache: 'no-store',
     })
 
     if (!response.ok) {
