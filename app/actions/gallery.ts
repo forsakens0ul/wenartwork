@@ -24,6 +24,8 @@ export async function fetchNotionGallery(): Promise<NotionArtItem[]> {
   }
 
   try {
+    console.log('[v0] Fetching Notion gallery, Database ID exists:', !!NOTION_DATABASE_ID, 'Token exists:', !!NOTION_TOKEN)
+    
     const response = await fetch('https://api.notion.com/v1/databases/' + NOTION_DATABASE_ID + '/query', {
       method: 'POST',
       headers: {
@@ -37,13 +39,16 @@ export async function fetchNotionGallery(): Promise<NotionArtItem[]> {
       cache: 'no-store',
     })
 
+    console.log('[v0] Notion API response status:', response.status)
+
     if (!response.ok) {
       const errorData = await response.json()
-      console.error('Notion API error:', errorData.message)
+      console.error('[v0] Notion API error:', errorData.message)
       return []
     }
 
     const data = await response.json()
+    console.log('[v0] Notion returned', data.results?.length || 0, 'items')
     
     return data.results.map((page: any) => {
       const properties = page.properties
