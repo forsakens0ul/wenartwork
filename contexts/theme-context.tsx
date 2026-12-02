@@ -1,51 +1,62 @@
 'use client'
 
 import React, { createContext, useContext, useState, useEffect } from 'react'
+import type { ArtCategory } from '@/lib/art-data'
 
-export type ThemeName = 'anime' | 'printmaking' | 'original' | 'sketches'
+export type ThemeName = ArtCategory
 
-interface ThemeConfig {
+export interface ThemeConfig {
   name: ThemeName
   label: string
+  shortLabel: string
+  tagline: string
   description: string
-  borderRadius: string
-  font: string
+  medium: string
 }
 
 const THEME_CONFIGS: Record<ThemeName, ThemeConfig> = {
   anime: {
     name: 'anime',
-    label: 'Anime Fan Art',
-    description: 'Fresh, Cute, Pop',
-    borderRadius: 'rounded-3xl',
-    font: 'sans-serif',
+    label: 'Fanart & Illustration',
+    shortLabel: 'Fanart',
+    tagline: 'SERIES 01 · DIGITAL',
+    description:
+      'Vibrant character studies, luminous cel-shading, and expressive storytelling.',
+    medium: 'Digital Painting',
   },
   printmaking: {
     name: 'printmaking',
     label: 'Printmaking',
-    description: 'Traditional, Craftsmanship',
-    borderRadius: 'rounded-none',
-    font: 'serif',
+    shortLabel: 'Printmaking',
+    tagline: 'SERIES 02 · ARCHIVAL',
+    description:
+      'Woodblock relief, layered ink impressions, and tactile paper craft.',
+    medium: 'Woodblock & Relief',
   },
   original: {
     name: 'original',
     label: 'Original IP',
-    description: 'Fantasy, Dreamy',
-    borderRadius: 'rounded-lg',
-    font: 'sans-serif',
+    shortLabel: 'Original IP',
+    tagline: 'SERIES 03 · WORLDBUILDING',
+    description:
+      'Atmospheric keyframes, mythic creatures, and original universe concepts.',
+    medium: 'Concept & Narrative',
   },
   sketches: {
     name: 'sketches',
-    label: 'Sketches',
-    description: 'Raw, Minimalist',
-    borderRadius: 'rounded-none',
-    font: 'monospace',
+    label: 'Sketches & Studies',
+    shortLabel: 'Sketch',
+    tagline: 'SERIES 04 · OBSERVATION',
+    description:
+      'Raw graphite linework, anatomical gestures, and rapid urban croquis.',
+    medium: 'Graphite & Charcoal',
   },
 }
 
 interface ThemeContextType {
   currentTheme: ThemeName
   themeConfig: ThemeConfig
+  allConfigs: Record<ThemeName, ThemeConfig>
   setTheme: (theme: ThemeName) => void
   themes: ThemeName[]
 }
@@ -54,11 +65,8 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [currentTheme, setCurrentTheme] = useState<ThemeName>('anime')
-  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    setMounted(true)
-    // Apply theme on mount
     document.documentElement.setAttribute('data-theme', currentTheme)
   }, [currentTheme])
 
@@ -70,14 +78,13 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const value: ThemeContextType = {
     currentTheme,
     themeConfig: THEME_CONFIGS[currentTheme],
+    allConfigs: THEME_CONFIGS,
     setTheme: handleSetTheme,
     themes: Object.keys(THEME_CONFIGS) as ThemeName[],
   }
 
   return (
-    <ThemeContext.Provider value={value}>
-      {children}
-    </ThemeContext.Provider>
+    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
   )
 }
 

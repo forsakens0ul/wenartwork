@@ -23,76 +23,62 @@
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
   --radius: 0.625rem;
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.439 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-}
-
-/* Theme variables for different art categories with proper color palettes */
-[data-theme="anime"] {
-  --theme-bg: #fff5f9;
-  --theme-primary: #ffc0e0;
-  --theme-accent: #a0d8f7;
-  --theme-text: #2c2c2c;
-  --theme-border: 1.5rem;
+/* Curated high-contrast theme palettes */
+[data-theme='anime'] {
+  --theme-bg: #fff8fb;
+  --theme-surface: #ffffff;
+  --theme-primary: #e11d74;
+  --theme-on-primary: #ffffff;
+  --theme-accent: #0284c7;
+  --theme-text: #1f1726;
+  --theme-muted: #715a78;
+  --theme-border-color: rgba(225, 29, 116, 0.18);
   --theme-font: 'Geist', sans-serif;
+  --theme-pattern: radial-gradient(circle at 85% 10%, rgba(244, 114, 182, 0.12), transparent 45%),
+    radial-gradient(circle at 15% 85%, rgba(56, 189, 248, 0.1), transparent 45%);
 }
 
-[data-theme="printmaking"] {
-  --theme-bg: #f9f4e8;
-  --theme-primary: #2c2c2c;
-  --theme-accent: #b22222;
-  --theme-text: #2c2c2c;
-  --theme-border: 0;
-  --theme-font: 'Georgia', serif;
+[data-theme='printmaking'] {
+  --theme-bg: #f6f1e6;
+  --theme-surface: #fcfaf4;
+  --theme-primary: #1c1917;
+  --theme-on-primary: #fcfaf4;
+  --theme-accent: #b91c1c;
+  --theme-text: #1c1917;
+  --theme-muted: #6b6257;
+  --theme-border-color: rgba(28, 25, 23, 0.16);
+  --theme-font: 'Georgia', 'Noto Serif SC', serif;
+  --theme-pattern: radial-gradient(circle at 50% 0%, rgba(185, 28, 28, 0.04), transparent 60%);
 }
 
-[data-theme="original"] {
-  --theme-bg: #1a0a2e;
-  --theme-primary: #4a3c7e;
-  --theme-accent: #d4af37;
-  --theme-text: #e8d8f0;
-  --theme-border: 1rem;
+[data-theme='original'] {
+  --theme-bg: #0e0a1a;
+  --theme-surface: #171128;
+  --theme-primary: #e2be58;
+  --theme-on-primary: #0e0a1a;
+  --theme-accent: #a78bfa;
+  --theme-text: #f3effc;
+  --theme-muted: #a699c4;
+  --theme-border-color: rgba(226, 190, 88, 0.22);
   --theme-font: 'Geist', sans-serif;
+  --theme-pattern: radial-gradient(circle at 80% 15%, rgba(167, 139, 250, 0.14), transparent 45%),
+    radial-gradient(circle at 20% 80%, rgba(226, 190, 88, 0.08), transparent 45%);
 }
 
-[data-theme="sketches"] {
-  --theme-bg: #efefef;
-  --theme-primary: #808080;
-  --theme-accent: #3a3a3a;
-  --theme-text: #3a3a3a;
-  --theme-border: 0;
-  --theme-font: 'Courier New', monospace;
+[data-theme='sketches'] {
+  --theme-bg: #f2f1ed;
+  --theme-surface: #faf9f6;
+  --theme-primary: #27272a;
+  --theme-on-primary: #faf9f6;
+  --theme-accent: #52525b;
+  --theme-text: #18181b;
+  --theme-muted: #71717a;
+  --theme-border-color: rgba(39, 39, 42, 0.18);
+  --theme-font: 'Geist Mono', 'Courier New', monospace;
+  --theme-pattern: radial-gradient(rgba(39, 39, 42, 0.11) 1px, transparent 1px);
 }
 
 @theme inline {
@@ -117,11 +103,6 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -133,63 +114,40 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    background-color: var(--theme-bg, var(--background));
+    color: var(--theme-text, var(--foreground));
+    font-family: var(--theme-font, var(--font-sans));
+    transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.35s ease;
   }
 }
 
-/* Theme-specific transitions and animations */
-html {
-  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+.theme-canvas-bg {
+  background-color: var(--theme-bg);
+  background-image: var(--theme-pattern);
+  background-size: auto;
+  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-body {
-  background-color: var(--theme-bg, var(--background));
-  color: var(--theme-text, var(--foreground));
-  font-family: var(--theme-font);
-  transition: background-color 0.6s ease, color 0.6s ease;
+[data-theme='sketches'] .theme-canvas-bg {
+  background-size: 20px 20px;
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
 }
 
-@keyframes glow {
-  0%, 100% { box-shadow: 0 0 8px rgba(212, 175, 55, 0.3); }
-  50% { box-shadow: 0 0 24px rgba(212, 175, 55, 0.6); }
+::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-@keyframes pulse-slow {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.95; }
+::-webkit-scrollbar-thumb {
+  background: var(--theme-border-color, rgba(120, 120, 120, 0.25));
+  border-radius: 9999px;
 }
 
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Anime theme specific animations */
-[data-theme="anime"] {
-  --shadow-glow: 0 0 15px rgba(255, 192, 224, 0.4);
-}
-
-[data-theme="anime"] .gallery-card {
-  animation: float 3s ease-in-out infinite;
-}
-
-/* Original theme magical glow */
-[data-theme="original"] .gallery-card {
-  animation: glow 3s ease-in-out infinite;
-}
-
-/* Sketches theme snappy interactions */
-[data-theme="sketches"] {
-  --transition-speed: 150ms;
+::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-primary, rgba(120, 120, 120, 0.5));
 }
